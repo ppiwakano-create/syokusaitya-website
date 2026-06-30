@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>触彩茶</title>
+</head>
+<body>
+
+    <h1>成分表示テスト</h1>
+    <p id="textToRead">テストです。音声は流れていますか？</p>
+    
+    <!-- このボタンを大きくして押しやすくします -->
+    <button onclick="speak()" style="font-size: 24px; padding: 20px;">音声を再生する</button>
+
+    <script>
+        function speak() {
+            // 再生中の音声を一度クリア
+            window.speechSynthesis.cancel();
+
+            const text = document.getElementById('textToRead').textContent;
+            const u = new SpeechSynthesisUtterance(text);
+            u.lang = 'ja-JP';
+            u.rate = 1.0; 
+            
+            window.speechSynthesis.speak(u);
+        }
+    </script>
+
+</body>
+</html>
